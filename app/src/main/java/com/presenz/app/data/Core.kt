@@ -19,12 +19,14 @@ data class AttendanceRecord(
     val studentId: String,
     val timestamp: Long,
     val rssi: Int,
-    val deviceId: String
+    val deviceId: String,
+    val status: String = "PRESENT"      // PRESENT or LATE
 )
 
 object BleConfig {
     val SERVICE_UUID: UUID = UUID.fromString("0000A7E1-0000-1000-8000-00805F9B34FB")
     val CHECKIN_CHAR: UUID = UUID.fromString("0000A7E2-0000-1000-8000-00805F9B34FB")
+    val RESULT_CHAR: UUID = UUID.fromString("0000A7E3-0000-1000-8000-00805F9B34FB")
     val SERVICE_PARCEL = ParcelUuid(SERVICE_UUID)
 
     const val RSSI_MIN = -80          // weaker than this = "too far". Tune in your classroom!
@@ -34,6 +36,9 @@ object BleConfig {
     const val STATUS_DUPLICATE = 0x81
     const val STATUS_EXPIRED = 0x82
     const val STATUS_BAD = 0x83
+    const val STATUS_CODE_OTHER_PHONE = 0x84   // this SR-code is registered to a different phone
+    const val STATUS_PHONE_OTHER_CODE = 0x85   // this phone is registered to a different SR-code
+    const val STATUS_NOT_ENROLLED = 0x86       // SR-code is not on this class's list
 }
 
 /** Rotating 6-digit code: HMAC(secret, time-window). Changes every 30 s. */

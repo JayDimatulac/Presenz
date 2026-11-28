@@ -1,29 +1,38 @@
 package com.presenz.app.vm
 
 import android.app.Application
-import android.content.Context
 import android.provider.Settings
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.presenz.app.ble.CheckInState
 import com.presenz.app.ble.StudentClient
+import com.presenz.app.data.PresenzDb
+import kotlinx.coroutines.launch
 
 class StudentViewModel(app: Application) : AndroidViewModel(app) {
-    private val prefs = app.getSharedPreferences("presenz", Context.MODE_PRIVATE)
+    private val db = PresenzDb.get(app)
     private val client = StudentClient(app)
     val state = client.state
-
-    var name by mutableStateOf(prefs.getString("name", "") ?: "")
-    var studentId by mutableStateOf(prefs.getString("id", "") ?: "")
 
     private val deviceId: String =
         Settings.Secure.getString(app.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
 
-    fun checkIn() {
-        prefs.edit().putString("name", name).putString("id", studentId).apply()
-        client.start(name, studentId, deviceId)
+    init {
+        // keep the student's own history (Records and Alerts tabs)
+        viewModelScope.launch {
+            state.collect { s ->
+                when (s) {
+                    is CheckInState.Success ->
+                        db.addEvent(if (s.late) "LATE" else "PRESENT", s.courseCode, s.courseName, s.sessionNo, "")
+                    is CheckInState.Failed ->
+                        if (s.rejected) db.addEvent("BLOCKED", "", "", 0, s.reason)
+                    else -> {}
+                }
+            }
+        }
     }
+
+    fun checkIn(name: String, srCode: String) = client.start(name, srCode, deviceId)
 
     fun reset() = client.reset()
 

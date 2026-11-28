@@ -17,11 +17,18 @@ sealed interface CheckInState {
     data object Scanning : CheckInState
     data class TooFar(val rssi: Int) : CheckInState
     data object Connecting : CheckInState
-    data class Success(val time: Long) : CheckInState
-    data class Failed(val reason: String) : CheckInState
+    data class Success(
+        val time: Long,
+        val courseCode: String = "",
+        val courseName: String = "",
+        val sessionNo: Int = 0,
+        val late: Boolean = false
+    ) : CheckInState
+    /** rejected = true when the teacher's phone said no (as opposed to a Bluetooth problem). */
+    data class Failed(val reason: String, val rejected: Boolean = false) : CheckInState
 }
 
-/** Student side: scan -> check proximity (RSSI) -> connect -> write check-in -> done. */
+/** Student side: scan -> proximity (RSSI) -> connect -> write check-in -> read result -> done. */
 @SuppressLint("MissingPermission")
 class StudentClient(private val context: Context) {
 
@@ -33,17 +40,23 @@ class StudentClient(private val context: Context) {
     private var gatt: BluetoothGatt? = null
     private var pending = ""
     private var finished = false
+    private var wrote = false
     private var scanning = false
+    private var name = ""
+    private var id = ""
+    private var device = ""
 
     private val timeout = Runnable {
         val s = _state.value
         if (s is CheckInState.Scanning || s is CheckInState.TooFar) {
             stopScan()
-            _state.value = CheckInState.Failed("No class found nearby. Make sure the teacher's session is live and you're in the room.")
+            _state.value = CheckInState.Failed("No class found nearby. Make sure your teacher's session is live and you are inside the room.")
         }
     }
 
-    fun start(name: String, studentId: String, deviceId: String) {
+    private fun clean(s: String) = s.replace("|", " ").trim()
+
+    fun start(name: String, srCode: String, deviceId: String) {
         reset()
         val scanner = adapter?.bluetoothLeScanner
         if (scanner == null) {
@@ -51,8 +64,10 @@ class StudentClient(private val context: Context) {
             return
         }
         finished = false
-        pending = "%s|%s|%s|%s|%s".format("CODE", clean(name), clean(studentId), "RSSI", deviceId)
-        this.name = clean(name); this.id = clean(studentId); this.device = deviceId
+        wrote = false
+        this.name = clean(name)
+        this.id = clean(srCode)
+        this.device = deviceId
 
         _state.value = CheckInState.Scanning
         val filter = ScanFilter.Builder().setServiceUuid(BleConfig.SERVICE_PARCEL).build()
@@ -61,12 +76,6 @@ class StudentClient(private val context: Context) {
         scanning = true
         handler.postDelayed(timeout, 20_000)
     }
-
-    private var name = ""
-    private var id = ""
-    private var device = ""
-
-    private fun clean(s: String) = s.replace("|", " ").trim()
 
     private val scanCallback = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult) {
@@ -91,10 +100,12 @@ class StudentClient(private val context: Context) {
     private val gattCallback = object : BluetoothGattCallback() {
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
-                g.requestMtu(185)                         // room for name + ID
+                g.requestMtu(185)
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 g.close()
-                if (!finished) fail("Connection lost. Try again.")
+                if (!finished) {
+                    if (wrote) finishSuccess(null, "") else fail("Connection lost. Try again.")
+                }
             }
         }
 
@@ -111,14 +122,24 @@ class StudentClient(private val context: Context) {
         override fun onCharacteristicWrite(g: BluetoothGatt, ch: BluetoothGattCharacteristic, status: Int) {
             when (status) {
                 BluetoothGatt.GATT_SUCCESS -> {
-                    finished = true
-                    _state.value = CheckInState.Success(System.currentTimeMillis())
+                    wrote = true
+                    val rc = g.getService(BleConfig.SERVICE_UUID)?.getCharacteristic(BleConfig.RESULT_CHAR)
+                    if (rc == null || !g.readCharacteristic(rc)) finishSuccess(g, "")
                 }
-                BleConfig.STATUS_DUPLICATE -> fail("You (or this phone) already checked in for this session.")
-                BleConfig.STATUS_EXPIRED -> fail("That code just expired. Tap try again.")
-                else -> fail("Check-in was rejected (code $status).")
+                BleConfig.STATUS_DUPLICATE -> reject(g, "You already checked in for this session.")
+                BleConfig.STATUS_EXPIRED -> reject(g, "That code just expired. Tap try again.")
+                BleConfig.STATUS_CODE_OTHER_PHONE -> reject(g, "This SR-code is already registered to a different phone. Ask your teacher to reset it.")
+                BleConfig.STATUS_PHONE_OTHER_CODE -> reject(g, "This phone is already registered to a different SR-code.")
+                BleConfig.STATUS_NOT_ENROLLED -> reject(g, "Your SR-code is not on this class's list.")
+                else -> reject(g, "Check-in was rejected (code $status).")
             }
-            g.disconnect()
+        }
+
+        // Works on every Android version (on 33+ the system forwards the value into characteristic.value).
+        @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+        override fun onCharacteristicRead(g: BluetoothGatt, ch: BluetoothGattCharacteristic, status: Int) {
+            val text = if (status == BluetoothGatt.GATT_SUCCESS) String(ch.value ?: ByteArray(0), Charsets.UTF_8) else ""
+            finishSuccess(g, text)
         }
     }
 
@@ -133,9 +154,25 @@ class StudentClient(private val context: Context) {
         }
     }
 
-    private fun fail(reason: String) {
+    /** text = "courseCode|courseName|sessionNo|P or L" */
+    private fun finishSuccess(g: BluetoothGatt?, text: String) {
         finished = true
-        _state.value = CheckInState.Failed(reason)
+        val p = text.split("|")
+        _state.value = if (p.size >= 4)
+            CheckInState.Success(System.currentTimeMillis(), p[0], p[1], p[2].toIntOrNull() ?: 0, p[3] == "L")
+        else
+            CheckInState.Success(System.currentTimeMillis())
+        g?.disconnect()
+    }
+
+    private fun reject(g: BluetoothGatt, reason: String) {
+        fail(reason, rejected = true)
+        g.disconnect()
+    }
+
+    private fun fail(reason: String, rejected: Boolean = false) {
+        finished = true
+        _state.value = CheckInState.Failed(reason, rejected)
     }
 
     private fun stopScan() {

@@ -8,13 +8,15 @@ import com.presenz.app.data.BleConfig
 
 /**
  * Teacher side:
- *  - Advertises the service UUID + current rotating code (in scan-response service data)
- *  - Runs a GATT server; students write "code|name|id|rssi|deviceId" to the check-in characteristic
+ *  - advertises the service UUID + current rotating code (scan-response service data)
+ *  - GATT server: students write "code|name|srCode|rssi|deviceId" to CHECKIN_CHAR,
+ *    then read CHECKIN result details (course, session no, on time / late) from RESULT_CHAR
  */
 @SuppressLint("MissingPermission")
 class TeacherBeacon(
     private val context: Context,
-    private val onWrite: (String) -> Int
+    private val onWrite: (payload: String, address: String) -> Int,
+    private val resultFor: (address: String) -> String?
 ) {
     private val manager = context.getSystemService(BluetoothManager::class.java)
     private var server: BluetoothGattServer? = null
@@ -26,9 +28,17 @@ class TeacherBeacon(
             preparedWrite: Boolean, responseNeeded: Boolean, offset: Int, value: ByteArray?
         ) {
             val status = if (characteristic.uuid == BleConfig.CHECKIN_CHAR && value != null)
-                onWrite(String(value, Charsets.UTF_8))
+                onWrite(String(value, Charsets.UTF_8), device.address)
             else BleConfig.STATUS_BAD
             if (responseNeeded) server?.sendResponse(device, requestId, status, offset, null)
+        }
+
+        override fun onCharacteristicReadRequest(
+            device: BluetoothDevice, requestId: Int, offset: Int, characteristic: BluetoothGattCharacteristic
+        ) {
+            val bytes = (resultFor(device.address) ?: "").toByteArray()
+            val slice = if (offset <= bytes.size) bytes.copyOfRange(offset, bytes.size) else ByteArray(0)
+            server?.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, offset, slice)
         }
     }
 
@@ -40,6 +50,13 @@ class TeacherBeacon(
                 BleConfig.CHECKIN_CHAR,
                 BluetoothGattCharacteristic.PROPERTY_WRITE,
                 BluetoothGattCharacteristic.PERMISSION_WRITE
+            )
+        )
+        service.addCharacteristic(
+            BluetoothGattCharacteristic(
+                BleConfig.RESULT_CHAR,
+                BluetoothGattCharacteristic.PROPERTY_READ,
+                BluetoothGattCharacteristic.PERMISSION_READ
             )
         )
         server?.addService(service)
@@ -54,7 +71,7 @@ class TeacherBeacon(
         val settings = AdvertiseSettings.Builder()
             .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
             .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_MEDIUM)
-            .setConnectable(true)                       // students connect to write their check-in
+            .setConnectable(true)
             .build()
         val data = AdvertiseData.Builder()
             .setIncludeDeviceName(false)
