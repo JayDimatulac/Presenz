@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white">
-  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
-  <img alt="Bluetooth LE" src="https://img.shields.io/badge/Bluetooth-Low%20Energy-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white">
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-on--device-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
-  <img alt="Offline" src="https://img.shields.io/badge/Works-100%25%20offline-0B6CA3?style=for-the-badge">
-  <img alt="Status" src="https://img.shields.io/badge/Status-course%20prototype-F59E0B?style=for-the-badge">
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-0092F9?style=for-the-badge&logo=android&logoColor=white&labelColor=084C75">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-0092F9?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=084C75">
+  <img alt="Bluetooth LE" src="https://img.shields.io/badge/Bluetooth-Low%20Energy-0092F9?style=for-the-badge&logo=bluetooth&logoColor=white&labelColor=084C75">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-on--device-0092F9?style=for-the-badge&logo=sqlite&logoColor=white&labelColor=084C75">
+  <img alt="Offline" src="https://img.shields.io/badge/Works-100%25%20offline-0B6CA3?style=for-the-badge&labelColor=084C75">
+  <img alt="Status" src="https://img.shields.io/badge/Status-course%20prototype-0B6CA3?style=for-the-badge&labelColor=084C75">
 </p>
 
 <p align="center">
