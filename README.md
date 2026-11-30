@@ -16,7 +16,7 @@
   No internet. No server. No QR code to forward.
 </p>
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Table of Contents
 
@@ -38,7 +38,7 @@
 16. [Meet the Team](#team-and-course)
 17. [References](#references)
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Why Presenz
 
@@ -51,7 +51,7 @@ Taking attendance on paper is slow, easy to fake, and hard to turn into reports:
 
 **Presenz fixes this with Bluetooth Low Energy (BLE).** The teacher's phone broadcasts the session, and a student's phone can only check in when it is *close enough to hear it*. The teacher's phone then decides whether to accept the check-in, saves it in a local database, and can export a PDF report. Everything works with no internet connection.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Key Highlights
 
@@ -69,7 +69,7 @@ Taking attendance on paper is slow, easy to fake, and hard to turn into reports:
 | 📄 **PDF reports** | Present, Late, and Absent in one formatted page, shareable from the share sheet. |
 | 📴 **Offline by design** | No server, no cloud, no internet permission. |
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## How it Works
 
@@ -109,7 +109,7 @@ flowchart TD
 
 *If the course has no class list, the class list check is skipped, and anyone in the room can check in.*
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Features
 
@@ -143,7 +143,7 @@ flowchart TD
   <img src="docs/3.png" alt="Presenz" width="100%">
 </p>
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Security Model
 
@@ -168,7 +168,7 @@ Presenz stacks several small defenses. No single one is perfect, but together th
 
 > ⚠️ **Honest note:** Presenz proves that a *registered phone* is in the room. It does **not** prove *who is holding it*, and the BLE check-in link is not encrypted.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Architecture
 
@@ -194,7 +194,8 @@ A star topology with **no server, internet, or cloud**. The teacher's phone is t
 
 ### Project Structure
 
-```
+<img src="docs/divider.svg" alt="" width="100%" height="6">
+
 Presenz/
 ├── app/
 │   ├── build.gradle.kts
@@ -404,7 +405,7 @@ To test the complete attendance workflow:
 
 **Note:** Physical Android devices are required to test Bluetooth Low Energy functionality. Android emulators cannot replicate the required Bluetooth check-in workflow.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Using the app
 
@@ -449,7 +450,7 @@ If a student gets a new phone, or someone registered an SR-Code by mistake, the 
 - Start with the phones about **1 to 2 meters** apart.
 - End sessions properly, and export the PDF before closing the app.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Configuration
 
@@ -466,7 +467,7 @@ The main settings live in code, so you can tune them for your classroom.
 
 **Tuning the signal limit:** if students *inside* the room see "too far", make the limit weaker (for example −85). If someone *outside* the room gets in, make it stronger (for example −75). Walls, crowds, and phone models all change the signal, so test in your real room.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## The PDF report
 
@@ -483,7 +484,7 @@ Each session can be exported from the live screen or from **Records → session 
 
 *Sample report with made-up students.*
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Testing
 
@@ -512,7 +513,7 @@ The evaluation plan from the project proposal:
 
 *Test results for the final report are kept separately by the group.*
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Troubleshooting
 
@@ -530,7 +531,7 @@ The evaluation plan from the project proposal:
 | Old version behaves strangely | Uninstall the app from the phone and install again. |
 | Can't test on an emulator | Emulators have no Bluetooth LE. Use real phones. |
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Limitations
 
@@ -544,7 +545,7 @@ The evaluation plan from the project proposal:
 - One active session per teacher phone, and the teacher's phone must stay on and open during the session.
 - Classroom scale (30 to 50 students) has been simulated with a few phones and sample SR-Codes, not tested with a full class.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Roadmap
 
@@ -556,7 +557,7 @@ The evaluation plan from the project proposal:
 - [ ] Full-class load test (30 to 50 phones)
 - [ ] iOS support
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## FAQ
 
@@ -578,7 +579,7 @@ Not from their own phone, because your SR-Code is registered to your phone. Not 
 **What happens if the teacher's app closes mid-session?**
 Check-ins already saved stay in the database. The broadcast stops, so students can't check in until the teacher starts a new session.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## Team and course
 
@@ -593,7 +594,7 @@ The interface follows the group's Figma design, adapted so that check-in uses Bl
 
 **License:** not chosen yet. This is an academic project.
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 ## References
 
