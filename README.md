@@ -1,4 +1,4 @@
-><p align="center">
+<p align="center">
   <img src="docs/banner.png" alt="Presenz: Attendance, made simple." width="85%">
 </p>
 
