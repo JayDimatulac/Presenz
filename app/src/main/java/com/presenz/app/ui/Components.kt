@@ -18,6 +18,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -27,6 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import com.presenz.app.R
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -58,7 +62,12 @@ fun ScreenBg(content: @Composable BoxScope.() -> Unit) {
 
 @Composable
 fun Wordmark(size: Int = 40) {
-    Text("Presenz", color = Brand, fontSize = size.sp, fontWeight = FontWeight.Black, letterSpacing = (-1).sp)
+    Image(
+        painter = painterResource(R.drawable.presenz_logo),
+        contentDescription = "Presenz",
+        contentScale = ContentScale.Fit,
+        modifier = Modifier.height((size * 1.5f).dp).aspectRatio(3.125f)
+    )
 }
 
 @Composable
@@ -85,6 +94,7 @@ fun PrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     color: Color = Brand,
+    icon: ImageVector? = null,
     onClick: () -> Unit
 ) {
     Box(
@@ -96,7 +106,13 @@ fun PrimaryButton(
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(text, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(text, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        }
     }
 }
 
@@ -151,13 +167,13 @@ fun Avatar(name: String, size: Dp = 64.dp) {
 }
 
 @Composable
-fun TabBar(tabs: List<Pair<String, String>>, selected: Int, onSelect: (Int) -> Unit) {
+fun TabBar(tabs: List<Pair<ImageVector, String>>, selected: Int, onSelect: (Int) -> Unit) {
     NavigationBar(containerColor = Color.White) {
         tabs.forEachIndexed { i, (icon, label) ->
             NavigationBarItem(
                 selected = i == selected,
                 onClick = { onSelect(i) },
-                icon = { Text(icon, fontSize = 20.sp) },
+                icon = { Icon(icon, contentDescription = label) },
                 label = { Text(label, fontSize = 11.sp) },
                 colors = NavigationBarItemDefaults.colors(indicatorColor = Sky, selectedTextColor = Brand)
             )

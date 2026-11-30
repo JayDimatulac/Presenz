@@ -10,7 +10,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -83,12 +86,14 @@ fun LiveSessionScreen(courseId: Long, app: AppViewModel, onBack: () -> Unit, vm:
 
             if (!ui.started) {
                 Spacer(Modifier.weight(1f))
-                RadarPulse(Modifier.size(220.dp).align(Alignment.CenterHorizontally), active = false) { Text("📡", fontSize = 56.sp) }
+                RadarPulse(Modifier.size(220.dp).align(Alignment.CenterHorizontally), active = false) {
+                    Icon(Icons.Outlined.BluetoothSearching, contentDescription = null, tint = Brand, modifier = Modifier.size(56.dp))
+                }
                 Text(
                     "Allow Bluetooth to begin broadcasting. If nothing happens, tap the button.",
                     color = Muted, fontSize = 14.sp, modifier = Modifier.padding(vertical = 12.dp)
                 )
-                PrimaryButton("Start broadcasting 📡") { gate() }
+                PrimaryButton("Start broadcasting", icon = Icons.Outlined.BluetoothSearching) { gate() }
                 Spacer(Modifier.weight(1.4f))
             } else {
                 Box(Modifier.fillMaxWidth().height(260.dp), contentAlignment = Alignment.Center) {
@@ -112,7 +117,7 @@ fun LiveSessionScreen(courseId: Long, app: AppViewModel, onBack: () -> Unit, vm:
                 if (ui.running) {
                     PrimaryButton("End session", color = Bad) { confirmEnd = true }
                 } else {
-                    PrimaryButton("Export PDF 📄") {
+                    PrimaryButton("Export PDF", icon = Icons.Outlined.PictureAsPdf) {
                         val absent = app.db.absentOf(ui.sessionId, ui.courseId)
                         PdfExporter.share(
                             context, "${ui.courseCode} · ${ui.courseName}",
@@ -179,7 +184,7 @@ fun SessionDetailScreen(sessionId: Long, app: AppViewModel, onBack: () -> Unit) 
                 absent.forEach { (code, name) ->
                     AttendanceRow(AttendanceRecord(name, code, 0L, 0, "", "ABSENT"), showSignal = false, hideTime = true)
                 }
-                PrimaryButton("Export PDF 📄") {
+                PrimaryButton("Export PDF", icon = Icons.Outlined.PictureAsPdf) {
                     PdfExporter.share(
                         context, "${row.courseCode} · ${row.courseName}",
                         "Session ${row.no} · ${fmtDate(row.startedAt)}", records, absent, row.enrolled
