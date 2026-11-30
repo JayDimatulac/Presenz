@@ -21,9 +21,9 @@
 ## Table of Contents
 
 1. [Why Presenz](#why-presenz)
-2. [Key Highlights](#highlights)
+2. [Key Highlights](#key-highlights)
 3. [How it Works](#how-it-works)
-4. [Features](#features-by-role)
+4. [Features](#features)
 5. [Security Model](#security-model)
 6. [Architecture](#architecture)
 7. [Getting Started](#getting-started)
