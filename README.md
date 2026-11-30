@@ -12,7 +12,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/at-a-glance.png" alt="Presenz at a glance" width="85%">
+  <b>Presenz</b> checks that a student's phone is <i>physically inside the classroom</i> before it records attendance.<br>
+  No internet. No server. No QR code to forward.
 </p>
 
 ---
