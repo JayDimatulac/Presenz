@@ -266,7 +266,7 @@ SQLite file `presenz.db` (version 2), stored in app-private storage.
 | `alert` | `id`, `ts`, `message` | Teacher |
 | `my_event` | `id`, `ts`, `kind`, `course_code`, `course_name`, `session_no`, `note` | Student |
 
----
+<img src="docs/divider.svg" alt="" width="100%" height="6">
 
 
 ## Getting Started
