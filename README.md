@@ -18,24 +18,24 @@
 
 ---
 
-## Table of contents
+## Table of Contents
 
 1. [Why Presenz](#why-presenz)
-2. [Highlights](#highlights)
-3. [How it works](#how-it-works)
-4. [Features by role](#features-by-role)
-5. [Security model](#security-model)
+2. [Key Highlights](#highlights)
+3. [How it Works](#how-it-works)
+4. [Features](#features-by-role)
+5. [Security Model](#security-model)
 6. [Architecture](#architecture)
-7. [Getting started](#getting-started)
-8. [Using the app](#using-the-app)
+7. [Getting Started](#getting-started)
+8. [Using Presenz](#using-the-app)
 9. [Configuration](#configuration)
-10. [The PDF report](#the-pdf-report)
+10. [Recorded Report](#the-pdf-report)
 11. [Testing](#testing)
 12. [Troubleshooting](#troubleshooting)
 13. [Limitations](#limitations)
 14. [Roadmap](#roadmap)
 15. [FAQ](#faq)
-16. [Team and course](#team-and-course)
+16. [Meet the Team](#team-and-course)
 17. [References](#references)
 
 ---
