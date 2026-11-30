@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/Presenz_banner.png" alt="Presenz" width="320">
+  <img src="docs/Presenz_banner.png" alt="Presenz" width="100%">
   <br>
   <b>Attendance, made simple.</b>
 </p>
