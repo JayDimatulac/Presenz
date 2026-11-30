@@ -145,7 +145,7 @@ flowchart TD
 
 ---
 
-## Security model
+## Security Model
 
 Presenz stacks several small defenses. No single one is perfect, but together they make cheating hard.
 
@@ -180,7 +180,7 @@ A star topology with **no server, internet, or cloud**. The teacher's phone is t
 |---|---|
 | Android BLE stack, Android SQLite, PdfDocument, share sheet and FileProvider, Jetpack Compose, Navigation Compose, Lifecycle, javax.crypto | The check-in protocol, rotating-code logic, the four checks, PIN and binding rules, class list handling, database design, PDF layout, and all screens |
 
-### Tech stack
+### Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -192,7 +192,7 @@ A star topology with **no server, internet, or cloud**. The teacher's phone is t
 | Export | `android.graphics.pdf.PdfDocument`, FileProvider, and the Android share sheet |
 | Min SDK | 26 (Android 8.0) |
 
-### Project structure
+### Project Structure
 
 ```
 Presenz/
@@ -225,7 +225,7 @@ Presenz/
 └── README.md
 ```
 
-### Bluetooth protocol
+### Bluetooth Protocol
 
 **Service UUID:** `0000A7E1-0000-1000-8000-00805F9B34FB`
 
@@ -251,7 +251,7 @@ Presenz/
 
 The student's phone requests an ATT MTU of 185 bytes so the details fit in one packet. The broadcast carries the service UUID plus the 6-digit code in the scan response, which is kept short because an advertising packet holds only about 31 bytes.
 
-### Database schema
+### Database Schema
 
 SQLite file `presenz.db` (version 2), stored in app-private storage.
 
@@ -267,41 +267,142 @@ SQLite file `presenz.db` (version 2), stored in app-private storage.
 
 ---
 
-## Getting started
+
+## Getting Started
 
 ### Requirements
 
-- **Android Studio** (a recent version) with the Android SDK.
-- **Two physical Android phones**, Android 8.0 or newer, with Bluetooth Low Energy. **Emulators cannot run Bluetooth**, so you can't test check-in on them.
-- A USB cable, or a way to copy an APK to the second phone.
+- **Visual Studio Code or Android Studio** – Development environment.
+- **Git** – For cloning the repository and version control.
+- **JDK 17 or compatible version** – Required for Gradle.
+- **Android SDK** – Required for building and deploying the application.
+- **Two physical Android phones**, Android 8.0 or newer, with Bluetooth Low Energy (BLE). Emulators cannot run the Bluetooth-based check-in functionality.
+- A USB cable, or a way to transfer the generated APK to another phone.
 
-### Build and run
+### 1. Clone the repository
 
-```bash
+Open your terminal (VS Code terminal or PowerShell) and navigate to your preferred working directory.
+
+Clone the repository:
+
+```powershell
 git clone https://github.com/JayDimatulac/Presenz.git
 ```
 
-1. Open the `Presenz` folder in Android Studio and let Gradle sync finish.
-2. On each phone, enable **Developer options** and **USB debugging**.
-3. Plug in a phone, select it in the device list, and press **Run**.
-4. Repeat for the second phone, or build an APK for it (below).
+### 2. Set up your development environment
 
-### Build an APK for the other phone
+Choose either Visual Studio Code or Android Studio.
 
-1. Open the menu, then **Build → Generate App Bundles or APKs → Build APK(s)**.
-2. Click **locate** when it finishes. The file is `app/build/outputs/apk/debug/app-debug.apk`.
-3. Copy it to the other phone and install it (allow installs from unknown sources if asked).
+#### Option A: Visual Studio Code
 
-### Permissions
+1. Download and install [Visual Studio Code](https://code.visualstudio.com/).
+2. Install the following extensions:
+   - Kotlin
+   - Extension Pack for Java
+   - Gradle for Java
+3. Install JDK 17 or the version required by the project.
+4. Install the Android SDK and SDK Platform-Tools.
+5. Configure the `ANDROID_HOME` environment variable.
 
-| Permission | Why |
-|---|---|
-| `BLUETOOTH_SCAN` | Student phone looks for the session (Android 12+) |
-| `BLUETOOTH_ADVERTISE` | Teacher phone broadcasts the session (Android 12+) |
-| `BLUETOOTH_CONNECT` | Connect to the other phone (Android 12+) |
-| `BLUETOOTH`, `BLUETOOTH_ADMIN`, `ACCESS_FINE_LOCATION` | Android 11 and below only |
+Default Windows Android SDK location:
 
-Presenz needs **no internet, camera, or storage permission.** If a permission is denied, the app explains why and lets you try again.
+```text
+C:\Users\<username>\AppData\Local\Android\Sdk
+```
+
+Add the following paths to your system PATH:
+
+```text
+%ANDROID_HOME%\platform-tools
+%ANDROID_HOME%\cmdline-tools\latest\bin
+```
+
+6. Open the cloned `Presenz` folder in VS Code.
+
+#### Option B: Android Studio
+
+1. Download and install [Android Studio](https://developer.android.com/studio).
+2. Launch Android Studio and select **Open**.
+3. Navigate to the cloned `Presenz` project folder.
+4. Allow Android Studio to sync the project and download the required Gradle dependencies.
+5. Open **Tools → SDK Manager** and install the required Android SDK components if prompted.
+6. Wait until Gradle synchronization finishes successfully.
+
+**Note:** Android Studio already includes Kotlin support, Gradle integration, and Android development tools. Additional VS Code extensions are not necessary.
+
+### 3. Verify the development setup
+
+For VS Code users, open the integrated terminal. For Android Studio users, open the Terminal tab.
+
+Verify Java:
+
+```powershell
+java -version
+```
+
+Verify Android Debug Bridge (ADB):
+
+```powershell
+adb --version
+```
+
+Accept Android SDK licenses if necessary:
+
+```powershell
+sdkmanager --licenses
+```
+
+### 4. Build the application
+
+From the project's root directory, execute:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+A successful build should display:
+
+```text
+BUILD SUCCESSFUL
+```
+
+The generated APK can be found at:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+### 5. Install the application
+
+Connect an Android phone using a USB cable.
+
+Enable **Developer Options** and **USB Debugging** on the device.
+
+Check whether the device is detected:
+
+```powershell
+adb devices
+```
+
+Once the device is authorized, install the application:
+
+```powershell
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Alternatively, transfer the generated APK to another Android phone and install it manually.
+
+### 6. Test Bluetooth check-in
+
+To test the complete attendance workflow:
+
+1. Install Presenz on both physical Android phones.
+2. Enable Bluetooth on both devices.
+3. Grant the necessary Bluetooth and nearby-device permissions.
+4. Ensure both devices are within Bluetooth range.
+5. Run the check-in process and verify that the devices communicate successfully.
+
+**Note:** Physical Android devices are required to test Bluetooth Low Energy functionality. Android emulators cannot replicate the required Bluetooth check-in workflow.
 
 ---
 
