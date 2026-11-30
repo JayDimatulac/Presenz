@@ -194,8 +194,9 @@ A star topology with **no server, internet, or cloud**. The teacher's phone is t
 
 ### Project Structure
 
-<img src="docs/divider.svg" alt="" width="100%" height="6">
+---
 
+```
 Presenz/
 ├── app/
 │   ├── build.gradle.kts
