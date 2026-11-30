@@ -1,4 +1,4 @@
-<img width="1556" height="671" alt="image" src="https://github.com/user-attachments/assets/779b0196-167c-48c4-bad5-02fc10230341" /><p align="center">
+><p align="center">
   <img src="docs/banner.png" alt="Presenz: Attendance, made simple." width="85%">
 </p>
 
