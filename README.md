@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/Presenz_banner.png" alt="Presenz" width="100%">
+  <img src="docs/logo.png" alt="Presenz" width="100%">
 </p>
 
 <p align="center">
@@ -478,7 +478,7 @@ Each session can be exported from the live screen or from **Records → session 
 - automatic extra pages for long lists, with the header repeated.
 
 <p align="center">
-  <img src="docs/sample-report.png" alt="Sample Presenz attendance report" width="55%">
+  <img src="docs/PDF.png" width="100%">
 </p>
 
 *Sample report with made-up students.*
