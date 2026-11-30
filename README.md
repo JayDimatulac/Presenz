@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/at-a-glance.png" alt="Presenz at a glance" width="70%">
+  <img src="docs/at-a-glance.png" alt="Presenz at a glance" width="85%">
 </p>
 
 ---
