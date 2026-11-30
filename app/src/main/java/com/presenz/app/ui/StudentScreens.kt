@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,7 +46,7 @@ fun StudentShell(vm: AppViewModel, onCheckIn: () -> Unit, onExit: () -> Unit) {
                     else -> StudentProfile(vm, events, onExit)
                 }
             }
-            TabBar(listOf("🏠" to "Home", "📋" to "Records", "🔔" to "Alerts", "👤" to "Profile"), tab) { tab = it }
+            TabBar(listOf(Icons.Outlined.Home to "Home", Icons.Outlined.Description to "Records", Icons.Outlined.Notifications to "Alerts", Icons.Outlined.Person to "Profile"), tab) { tab = it }
         }
     }
 }
@@ -86,7 +89,7 @@ private fun StudentHome(vm: AppViewModel, events: List<EventRow>, onCheckIn: () 
                 "Stay inside the classroom, then tap below. Your phone finds your teacher’s session over Bluetooth. No code to type and no QR to scan.",
                 color = Muted, fontSize = 13.sp, modifier = Modifier.padding(vertical = 8.dp)
             )
-            PrimaryButton("📡  Find my class", onClick = onCheckIn)
+            PrimaryButton("Find my class", icon = Icons.Outlined.BluetoothSearching, onClick = onCheckIn)
         }
         Text("Recent check-ins", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         if (ok.isEmpty()) Text("No check-ins yet.", color = Muted, fontSize = 13.sp)
@@ -200,7 +203,11 @@ private fun StudentProfile(vm: AppViewModel, events: List<EventRow>, onExit: () 
             courses.forEach { (c, n) -> Text("$c · $n", color = Ink, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp)) }
         }
         SoftCard(Modifier.fillMaxWidth(), fill = Sky) {
-            Text("🔒 One phone, one SR-Code", color = BrandDark, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.Lock, contentDescription = null, tint = BrandDark, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("One phone, one SR-Code", color = BrandDark, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            }
             Text(
                 "Your first check-in links your SR-Code to this phone on your teacher’s device. Other phones can’t use it unless your teacher resets it.",
                 color = Ink, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp)
@@ -235,7 +242,9 @@ fun CheckInScreen(app: AppViewModel, onBack: () -> Unit, vm: StudentViewModel = 
                         color = Muted, fontSize = 14.sp, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                     )
                     Spacer(Modifier.weight(1f))
-                    RadarPulse(Modifier.size(240.dp), active = false) { Text("📡", fontSize = 56.sp) }
+                    RadarPulse(Modifier.size(240.dp), active = false) {
+                        Icon(Icons.Outlined.BluetoothSearching, contentDescription = null, tint = Brand, modifier = Modifier.size(56.dp))
+                    }
                     Text("$name · $code", color = Ink, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
                     Spacer(Modifier.weight(1f))
                     PrimaryButton("Find my class  →") { gate() }
@@ -249,7 +258,10 @@ fun CheckInScreen(app: AppViewModel, onBack: () -> Unit, vm: StudentViewModel = 
                     val far = s is CheckInState.TooFar
                     Spacer(Modifier.weight(1f))
                     RadarPulse(Modifier.size(300.dp), color = if (far) Warn else Brand) {
-                        Text(if (far) "🚶" else "📡", fontSize = 56.sp)
+                        Icon(
+                            if (far) Icons.Outlined.NearMe else Icons.Outlined.BluetoothSearching,
+                            contentDescription = null, tint = if (far) Warn else Brand, modifier = Modifier.size(56.dp)
+                        )
                     }
                     Spacer(Modifier.height(12.dp))
                     Text(
@@ -287,7 +299,9 @@ fun CheckInScreen(app: AppViewModel, onBack: () -> Unit, vm: StudentViewModel = 
 
                 is CheckInState.Failed -> {
                     Spacer(Modifier.weight(1f))
-                    RadarPulse(Modifier.size(200.dp), color = Bad, active = false) { Text("😕", fontSize = 56.sp) }
+                    RadarPulse(Modifier.size(200.dp), color = Bad, active = false) {
+                        Icon(Icons.Outlined.SentimentDissatisfied, contentDescription = null, tint = Bad, modifier = Modifier.size(56.dp))
+                    }
                     Text("Couldn’t check you in", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
                     Text(s.reason, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)

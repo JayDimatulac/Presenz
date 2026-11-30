@@ -4,7 +4,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -37,7 +40,7 @@ fun TeacherShell(vm: AppViewModel, onStart: (Long) -> Unit, onOpenSession: (Long
                     else -> TeacherProfile(vm, courses, onExit)
                 }
             }
-            TabBar(listOf("🏠" to "Home", "📋" to "Records", "🔔" to "Alerts", "👤" to "Profile"), tab) { tab = it }
+            TabBar(listOf(Icons.Outlined.Home to "Home", Icons.Outlined.Description to "Records", Icons.Outlined.Notifications to "Alerts", Icons.Outlined.Person to "Profile"), tab) { tab = it }
         }
     }
 }
@@ -201,7 +204,7 @@ private fun TeacherAlerts(vm: AppViewModel) {
         alerts.forEach { a ->
             SoftCard(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.Top) {
-                    Text("⛔", fontSize = 20.sp)
+                    Icon(Icons.Outlined.Block, contentDescription = null, tint = Bad, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(10.dp))
                     Column {
                         Text(a.message, color = Ink, fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -252,7 +255,11 @@ private fun TeacherProfile(vm: AppViewModel, courses: List<Course>, onExit: () -
             courses.forEach { Text("${it.code} · ${it.name}", color = Ink, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp)) }
         }
         SoftCard(Modifier.fillMaxWidth(), fill = Sky) {
-            Text("🔒 Registered phones: $phones", color = BrandDark, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.Lock, contentDescription = null, tint = BrandDark, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Registered phones: $phones", color = BrandDark, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            }
             Text(
                 "Each SR-Code is linked to the first phone that checks in with it, and that phone cannot be used for another SR-Code.",
                 color = Ink, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
