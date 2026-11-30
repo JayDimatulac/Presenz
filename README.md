@@ -53,7 +53,7 @@ Taking attendance on paper is slow, easy to fake, and hard to turn into reports:
 
 ---
 
-## Highlights
+## Key Highlights
 
 | | |
 |---|---|
@@ -71,7 +71,7 @@ Taking attendance on paper is slow, easy to fake, and hard to turn into reports:
 
 ---
 
-## How it works
+## How it Works
 
 ```mermaid
 sequenceDiagram
@@ -107,19 +107,13 @@ flowchart TD
     E -- Yes --> F[Save as Present or Late]
 ```
 
-*If the course has no class list, the class list check is skipped and anyone in the room can check in.*
-
-### System diagram
-
-<p align="center">
-  <img src="docs/system-diagram.png" alt="Presenz system diagram" width="85%">
-</p>
+*If the course has no class list, the class list check is skipped, and anyone in the room can check in.*
 
 ---
 
-## Features by role
+## Features
 
-### 👩‍🏫 Teacher
+### Teacher
 
 | Tab / screen | What it does |
 |---|---|
@@ -130,7 +124,7 @@ flowchart TD
 | **Alerts** | Blocked attempts: wrong phone, not on the class list, expired code, and more. |
 | **Profile** | Name, employee code, courses, registered phones with **Reset all**, sign out. |
 
-### 🙋 Student
+### Student
 
 | Tab / screen | What it does |
 |---|---|
@@ -143,25 +137,11 @@ flowchart TD
 
 ### Screenshots
 
-> Add your screenshots to `docs/screenshots/` and uncomment the images below.
-
-| Screen | Shows |
-|---|---|
-| Role screen | Choose teacher or student |
-| Teacher: live session | Code ring and live attendance list |
-| Student: class found | Course, teacher, and session before confirming |
-| Student: success | "You're in!" with the time |
-| Teacher: records | Sessions with Present, Late, and Absent |
-| Teacher: alerts | Blocked attempts |
-
-<!--
 <p align="center">
-  <img src="docs/screenshots/role.png" width="22%">
-  <img src="docs/screenshots/live-session.png" width="22%">
-  <img src="docs/screenshots/class-found.png" width="22%">
-  <img src="docs/screenshots/success.png" width="22%">
+  <img src="docs/1.png" alt="Presenz" width="100%">
+  <img src="docs/2.png" alt="Presenz" width="100%">
+  <img src="docs/3.png" alt="Presenz" width="100%">
 </p>
--->
 
 ---
 
